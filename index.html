@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Privacy Policy for Daily Memory Journal">
+  <title>Privacy Policy — Daily Memory Journal</title>
+  <style>
+    :root {
+      --ink: #1E1D22;
+      --soft: #5c5a63;
+      --butter: #FBE56B;
+      --sky: #8ACEFB;
+      --paper: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Helvetica, Arial, sans-serif;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    header {
+      border-bottom: 4px solid var(--butter);
+      padding-bottom: 18px;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(28px, 6vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin: 0 0 8px;
+    }
+    h2 {
+      font-size: 21px;
+      letter-spacing: -0.3px;
+      margin: 34px 0 10px;
+      border-left: 5px solid var(--sky);
+      padding-left: 12px;
+    }
+    p, li { margin: 0 0 12px; }
+    ul { padding-left: 22px; }
+    .updated { color: var(--soft); font-size: 14px; margin: 0; }
+    .summary {
+      background: #fff8d6;
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 24px 0;
+    }
+    a { color: var(--ink); text-decoration-thickness: 1px; }
+    a:hover { text-decoration: none; }
+    footer {
+      margin-top: 44px;
+      border-top: 1px solid #e3e1da;
+      padding-top: 18px;
+      color: var(--soft);
+      font-size: 14px;
+    }
+    @media (min-width: 700px) {
+      main { padding: 56px 24px 80px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Privacy Policy — Daily Memory Journal</h1>
+      <p class="updated">Last updated: 23 November 2026</p>
+    </header>
+
+    <div class="summary">
+      <p><strong>The short version.</strong> Everything you write or record
+      stays on your device. There is no account, no server, no cloud sync, no
+      advertising, no analytics and no tracking. We do not receive your
+      memories.</p>
+    </div>
+
+    <p>Daily Memory Journal is a private journal for your phone. Each day it
+    gives you one question, and lets you save a written answer, a mood, an
+    optional voice recording and an optional adventure reflection.</p>
+
+    <h2>What is stored on your device</h2>
+    <ul>
+      <li><strong>Journal entries:</strong> the exact question asked that day,
+      your written answer, your mood and the date.</li>
+      <li><strong>Voice recordings:</strong> audio files in the app's private
+      storage, plus each recording's length and whether a transcript was
+      made.</li>
+      <li><strong>Adventures:</strong> the challenge chosen for each day, its
+      completion status and any reflection you write.</li>
+      <li><strong>Settings:</strong> notification times, follow-up preferences
+      and preferred adventure difficulty.</li>
+      <li><strong>A small on-device flag</strong> that lets the app open Today
+      when you tap a notification.</li>
+    </ul>
+    <p>These are stored with SQLite, local audio files and device preferences.
+    None of them are uploaded.</p>
+
+    <h2>Microphone and speech recognition</h2>
+    <p>Recording is optional. If you tap the microphone, the app uses it only to
+    save a spoken answer to that day's question. The recording is stored on
+    your device.</p>
+    <p>Dictation is also optional and is separate from recording. When you ask
+    for a transcript, speech recognition is requested in <strong>on-device
+    only</strong> mode, so your audio is not sent to a cloud speech service by
+    this app. If on-device recognition is not available on your device, the app
+    keeps your audio and you can type the transcript yourself.</p>
+    <p>You can revoke microphone and speech recognition access at any time in
+    your device settings. Writing a journal entry still works without them.</p>
+
+    <h2>Notifications</h2>
+    <p>The daily question notification is scheduled locally on your device at a
+    random time inside a window you can change in Settings. At most one gentle
+    follow-up is sent if you do not answer. Answering from the notification
+    saves your text to that day's entry and cancels the follow-up.</p>
+    <p>No notification content is sent to a push service by this app.
+    Notifications are optional; you can turn them off in the app or revoke
+    permission in your device settings, and the rest of the app continues to
+    work.</p>
+
+    <h2>Permissions the app requests</h2>
+    <ul>
+      <li><strong>Notifications</strong> (Android and iOS): only to show your
+      daily question.</li>
+      <li><strong>Exact alarms</strong> (Android): only so the daily question
+      can arrive at a random time inside your chosen window. You grant this in
+      Android settings.</li>
+      <li><strong>Microphone:</strong> only when you choose to record a voice
+      answer.</li>
+      <li><strong>Speech recognition:</strong> only when you choose to dictate
+      a transcript, and only on your device.</li>
+    </ul>
+    <p>The app does not ask for contacts, location, photos, calendar, phone,
+    SMS or access to files outside its own private storage.</p>
+
+    <h2>Accounts, third parties and data collection</h2>
+    <p>You do not need an account, and the app has no sign-in. There is no
+    backend and no cloud database.</p>
+    <p>We do not collect, transmit or share your journal content. No third-party
+    service receives your entries, moods, recordings or reflections. The app
+    uses open-source Flutter libraries for local storage, audio, notifications,
+    speech recognition and preferences; these operate on the device. There are
+    no advertising SDKs, analytics SDKs, trackers, crash-reporting services or
+    social logins.</p>
+    <p>The app is not directed at children under 13 and does not knowingly
+    collect personal information from them.</p>
+
+    <h2>Deleting your data and leaving the app</h2>
+    <p>Your memories stay on the device until you delete them. You can:</p>
+    <ul>
+      <li>delete a single journal entry, which also deletes its voice
+      recordings;</li>
+      <li>delete an individual recording;</li>
+      <li>edit or clear an adventure reflection;</li>
+      <li>use <strong>Settings → Privacy Policy → Delete all local journal
+      data</strong> to erase all locally stored memories after confirmation.</li>
+    </ul>
+    <p>Uninstalling the app also removes its data. Because there is no backup or
+    cloud sync, deleted memories cannot be recovered by us. If you lose or
+    replace your device without a backup, your memories will be lost.</p>
+
+    <h2>Changes to this policy</h2>
+    <p>If this policy changes, the in-app copy and the published copy will be
+    updated with a new date. Your stored memories are never used for a new
+    purpose without your permission.</p>
+
+    <footer>
+      <p><strong>Contact</strong><br>
+      Questions or privacy requests:
+      <a href="mailto:adeeksha155@gmail.com">adeeksha155@gmail.com</a></p>
+    </footer>
+  </main>
+</body>
+</html>
