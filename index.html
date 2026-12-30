@@ -71,13 +71,19 @@
   <main>
     <header>
       <h1>Privacy Policy — Daily Memory Journal</h1>
-      <p class="updated">Last updated: 23 November 2026</p>
+      <p class="updated">Last updated: 30 December 2026</p>
     </header>
 
     <div class="summary">
-      <p><strong>The short version.</strong> Everything you write or record
-      stays on your device. There is no account, no server, no cloud sync, no
-      advertising, no analytics and no tracking. We do not receive your
+      <p><strong>The short version.</strong> Daily Memory Journal does not send
+      your journal to a server. Everything you write or record is stored on your
+      device, except where your operating system's own backup is enabled (see
+      <strong>Backups</strong>). There is no DMJ account or server, no cloud
+      sync, no advertising, no analytics and no tracking. The optional AI
+      features run on your device. The app's only outbound network request is
+      downloading the AI model from Hugging Face when you choose to install it;
+      that request carries standard technical information such as your IP
+      address and user-agent string, not your journal. We do not receive your
       memories.</p>
     </div>
 
@@ -88,29 +94,86 @@
     <h2>What is stored on your device</h2>
     <ul>
       <li><strong>Journal entries:</strong> the exact question asked that day,
-      your written answer, your mood and the date.</li>
+      your written answer, your mood and the date, plus any draft you have not
+      saved yet.</li>
       <li><strong>Voice recordings:</strong> audio files in the app's private
       storage, plus each recording's length and whether a transcript was
       made.</li>
       <li><strong>Adventures:</strong> the challenge chosen for each day, its
       completion status and any reflection you write.</li>
-      <li><strong>Settings:</strong> notification times, follow-up preferences
-      and preferred adventure difficulty.</li>
+      <li><strong>Journey and reflections:</strong> journey progress, monthly
+      postcards, memory milestones, favourite moments, letters to your future
+      self, yearly reflections and comparison statistics.</li>
+      <li><strong>AI chat and reflections:</strong> chat conversations,
+      messages, conversation titles, rolling conversation summaries,
+      AI-generated reflections, postcards, skill evidence and cached AI
+      summaries.</li>
+      <li><strong>AI model file:</strong> the downloaded Gemma model used for
+      on-device inference.</li>
+      <li><strong>Settings:</strong> notification times, follow-up preferences,
+      preferred adventure difficulty and your AI consent choice.</li>
       <li><strong>A small on-device flag</strong> that lets the app open Today
       when you tap a notification.</li>
     </ul>
-    <p>These are stored with SQLite, local audio files and device preferences.
-    None of them are uploaded.</p>
+    <p>These are stored with SQLite, local audio files and device preferences,
+    inside the app's private storage. DMJ does not upload your journal
+    content.</p>
+
+    <h2>On-device AI (optional)</h2>
+    <p>The app can use <strong>Gemma 4 E2B</strong> (or the optional larger
+    <strong>Gemma 4 E4B</strong> upgrade) through <strong>LiteRT-LM</strong> on
+    your own device.</p>
+    <ul>
+      <li>AI inference happens locally on your device.</li>
+      <li>AI consent is separate from ordinary journaling and is
+      <strong>off by default</strong>. AI generation and AI skill analysis run
+      only after you turn AI on and grant consent. Installing a model is a
+      separate explicit action, and the optional E4B upgrade requires its own
+      confirmation.</li>
+      <li>Journal content used as AI context (entries, moods, adventures, recent
+      chat messages, and only that conversation's rolling summary) is processed
+      locally; conversation summaries and titles never include other
+      conversations.</li>
+      <li>Journal content is <strong>not</strong> sent to OpenAI, Google Gemini
+      or any other cloud AI provider.</li>
+      <li>There is no production cloud AI service in this release.</li>
+      <li>You can turn AI off at any time in Settings. When AI is off, the app
+      does not run AI generation or AI skill analysis. The rest of the journal
+      works normally. Previously generated AI content stays stored until you
+      delete it.</li>
+    </ul>
+
+    <h2>Downloading the AI model</h2>
+    <p>The initial Gemma 4 E2B model is large (approximately 2.6 GB), and the
+    optional E4B upgrade is approximately 3.7 GB. Neither model is bundled with
+    the app.</p>
+    <ul>
+      <li>A model is downloaded over HTTPS from the configured
+      <strong>Hugging Face</strong> model source (<code>huggingface.co</code>)
+      and its content-delivery hosts only after you separately choose to install
+      it.</li>
+      <li>This is an external network request. Hugging Face and its hosting
+      providers may see standard request information such as your IP address, a
+      user-agent string and the file you requested. DMJ does <strong>not</strong>
+      send journal entries, moods, chats or reflections with this request.</li>
+      <li>The model file is stored in the app's private storage for later
+      inference. After it is installed, AI generation can work offline.</li>
+      <li>The download needs a network connection and enough free storage and
+      data.</li>
+      <li>You can remove the model in AI settings; uninstalling the app also
+      removes it.</li>
+    </ul>
 
     <h2>Microphone and speech recognition</h2>
     <p>Recording is optional. If you tap the microphone, the app uses it only to
-    save a spoken answer to that day's question. The recording is stored on
-    your device.</p>
-    <p>Dictation is also optional and is separate from recording. When you ask
-    for a transcript, speech recognition is requested in <strong>on-device
-    only</strong> mode, so your audio is not sent to a cloud speech service by
-    this app. If on-device recognition is not available on your device, the app
-    keeps your audio and you can type the transcript yourself.</p>
+    save a spoken answer to that day's question. The recording is stored on your
+    device.</p>
+    <p>Dictation is also optional and separate from recording. When you ask for a
+    transcript, speech recognition is requested in <strong>on-device only</strong>
+    mode, so DMJ does not send your audio to a cloud speech service. Whether
+    on-device recognition is available depends on your device and language; if
+    it is unavailable, the app keeps your audio and you can type the transcript
+    yourself.</p>
     <p>You can revoke microphone and speech recognition access at any time in
     your device settings. Writing a journal entry still works without them.</p>
 
@@ -119,6 +182,11 @@
     random time inside a window you can change in Settings. At most one gentle
     follow-up is sent if you do not answer. Answering from the notification
     saves your text to that day's entry and cancels the follow-up.</p>
+    <p>Two optional daily reminders are also scheduled locally: a Morning
+    Challenge at 8:00 AM by default and an Afternoon Question at 5:00 PM by
+    default. Each has its own toggle and time in Settings. They contain only
+    fixed reminder text, never journal entries, and tapping them opens
+    Adventures or Today without accepting a challenge or changing an entry.</p>
     <p>No notification content is sent to a push service by this app.
     Notifications are optional; you can turn them off in the app or revoke
     permission in your device settings, and the rest of the app continues to
@@ -127,43 +195,111 @@
     <h2>Permissions the app requests</h2>
     <ul>
       <li><strong>Notifications</strong> (Android and iOS): only to show your
-      daily question.</li>
+      daily question and the two optional daily reminders, requested after an
+      in-app explanation in Settings.</li>
       <li><strong>Exact alarms</strong> (Android): only so the daily question
       can arrive at a random time inside your chosen window. You grant this in
       Android settings.</li>
       <li><strong>Microphone:</strong> only when you choose to record a voice
       answer.</li>
       <li><strong>Speech recognition:</strong> only when you choose to dictate
-      a transcript, and only on your device.</li>
+      a transcript, and only in on-device mode.</li>
+      <li><strong>Internet (Android):</strong> only to download the AI model
+      from its configured HTTPS source.</li>
     </ul>
     <p>The app does not ask for contacts, location, photos, calendar, phone,
     SMS or access to files outside its own private storage.</p>
 
+    <h2>Open-source software and model licences</h2>
+    <p>Daily Memory Journal is built with open-source Flutter/Dart packages and
+    the LiteRT-LM runtime (Apache License 2.0). The Gemma 4 LiteRT-LM model
+    files are published under Apache License 2.0; the model weights are
+    downloaded only after you consent and are not bundled in the app.
+    Third-party and model notices are available in the app under
+    <strong>Settings → Privacy Policy → Third-party &amp; open-source
+    notices</strong>, and in <code>THIRD_PARTY_NOTICES.md</code> in the source
+    distribution.</p>
+
     <h2>Accounts, third parties and data collection</h2>
-    <p>You do not need an account, and the app has no sign-in. There is no
+    <p>You do not need an account, and the app has no sign-in. There is no DMJ
     backend and no cloud database.</p>
-    <p>We do not collect, transmit or share your journal content. No third-party
-    service receives your entries, moods, recordings or reflections. The app
-    uses open-source Flutter libraries for local storage, audio, notifications,
-    speech recognition and preferences; these operate on the device. There are
-    no advertising SDKs, analytics SDKs, trackers, crash-reporting services or
-    social logins.</p>
+    <p>We do not collect, transmit or share your journal content. The app's only
+    outbound network request is to Hugging Face and its content-delivery hosts
+    when you choose to download the AI model; it receives no journal content. If
+    you tap <strong>Open published policy online</strong>, the app opens the
+    public policy page in your browser (hosted on GitHub Pages), which makes a
+    normal web request to GitHub. This action does not send journal content
+    either.</p>
+    <p>The app uses open-source Flutter libraries for local storage, audio,
+    notifications, speech recognition and preferences; these operate on the
+    device. There are no advertising SDKs, analytics SDKs, trackers,
+    crash-reporting services or social logins.</p>
     <p>The app is not directed at children under 13 and does not knowingly
     collect personal information from them.</p>
 
-    <h2>Deleting your data and leaving the app</h2>
-    <p>Your memories stay on the device until you delete them. You can:</p>
+    <h2>Backups</h2>
+    <p>DMJ does not operate a backup or sync service. If you have device backup
+    turned on (for example iCloud Backup or Android backup and device transfer),
+    the operating system may include app data in that backup according to your
+    device, account and backup settings. Depending on those settings and backup
+    limits, this may include your journal database, recordings, preferences and
+    other local files, including the downloaded AI model. The model is several
+    gigabytes, so a backup that includes it may use significant online backup
+    storage or be skipped by the backup system.</p>
+    <p>DMJ cannot control what a device backup contains or guarantee that it can
+    be restored. You can manage or turn off device backup in your system
+    settings. Do not rely on a device backup as your only journal backup.</p>
+
+    <h2>Archive and export</h2>
+    <p>DMJ does not currently provide an in-app data export, archive-to-file,
+    share or cloud backup feature, and it does not import data from a file. Your
+    entries and other local content remain only in the app's private storage
+    until you delete them, uninstall the app, or they are included in an
+    operating-system device backup (see <strong>Backups</strong>). The year-end
+    <strong>Keep memories</strong> / <strong>Delete originals</strong> choice
+    described below is a retention choice inside the app, not an exported
+    archive.</p>
+
+    <h2>Retention and deletion</h2>
+    <p>Your data stays on your device until you delete it. You control
+    retention:</p>
     <ul>
-      <li>delete a single journal entry, which also deletes its voice
-      recordings;</li>
-      <li>delete an individual recording;</li>
-      <li>edit or clear an adventure reflection;</li>
-      <li>use <strong>Settings → Privacy Policy → Delete all local journal
-      data</strong> to erase all locally stored memories after confirmation.</li>
+      <li><strong>Single entries and recordings:</strong> delete a single
+      journal entry, which also deletes its voice recordings; delete an
+      individual recording; or edit or clear an adventure reflection.</li>
+      <li><strong>Chats and generated content:</strong> delete a chat
+      conversation from Chat, which removes that conversation and its messages
+      while leaving journal entries and other conversations untouched. In
+      on-device AI settings you can remove cached AI summaries; journal entries,
+      monthly postcards, the yearly reflection and letters stay untouched.</li>
+      <li><strong>Year-end memories:</strong> when a year's reflection is
+      available, you can choose <strong>Keep memories</strong> or
+      <strong>Delete originals</strong>. <strong>Delete originals</strong>
+      requires two confirmations and permanently deletes that year's journal
+      entries, answers, moods, audio recordings and attachments. Monthly
+      postcards, the yearly reflection, Letter to Future Self and the year's
+      comparison statistics remain. Other years, chat conversations and the
+      downloaded AI model are not removed by this choice.</li>
+      <li><strong>Delete all local journal data:</strong> in
+      <strong>Settings → Privacy Policy</strong>, after confirmation, this erases
+      locally stored entries, drafts, recordings and their audio files,
+      adventures, postcards, letters, reflections, chats, skill data and
+      AI-generated or cached content. Settings and the static question bank are
+      kept so the app remains usable. This action does not remove the downloaded
+      AI model.</li>
+      <li><strong>Model removal and uninstall:</strong> remove the downloaded AI
+      model in AI settings. Uninstalling the app also removes its app data,
+      including the downloaded model.</li>
     </ul>
-    <p>Uninstalling the app also removes its data. Because there is no backup or
-    cloud sync, deleted memories cannot be recovered by us. If you lose or
-    replace your device without a backup, your memories will be lost.</p>
+    <p>Because there is no DMJ backup or cloud sync, deleted memories cannot be
+    recovered by us. If you lose or replace your device without an
+    operating-system backup, your memories will be lost.</p>
+
+    <h2>Security</h2>
+    <p>Your journal, chats, reflections and model file are stored in the app's
+    private storage, protected by the operating system's app sandbox and by
+    device encryption when it is enabled. DMJ does not add its own encryption
+    layer.</p>
 
     <h2>Changes to this policy</h2>
     <p>If this policy changes, the in-app copy and the published copy will be
